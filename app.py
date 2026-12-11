@@ -1,7 +1,29 @@
 
-from flask import Flask, request
+import os
+import secrets
+from urllib.parse import urlencode
+from datetime import timedelta
+
+from flask import Flask, request, session, redirect
 
 app = Flask(__name__)
+
+app.secret_key = os.environ.get("FLASK_SECRET_KEY")
+
+if not app.secret_key:
+    raise RuntimeError("FLASK_SECRET_KEY nao configurada.")
+
+CLIENT_ID = os.environ.get("ML_CLIENT_ID")
+REDIRECT_URI = "https://bem-achado.onrender.com/callback"
+
+app.config.update(
+    SESSION_COOKIE_SECURE=os.environ.get(
+        "SESSION_COOKIE_SECURE", "false"
+    ).lower() == "true",
+    SESSION_COOKIE_HTTPONLY=True,
+    SESSION_COOKIE_SAMESITE="Lax",
+    PERMANENT_SESSION_LIFETIME=timedelta(minutes=10),
+)
 
 
 @app.route("/", methods=["GET"])
@@ -9,22 +31,53 @@ def inicio():
     return "Bem Achado - servidor de integracao OAuth ativo."
 
 
+@app.route("/autorizar", methods=["GET"])
+def autorizar():
+    if not CLIENT_ID:
+        return "Client ID nao configurado.", 500
+
+    state = secrets.token_urlsafe(32)
+
+    session.permanent = True
+    session["oauth_state"] = state
+
+    parametros = {
+        "response_type": "code",
+        "client_id": CLIENT_ID,
+        "redirect_uri": REDIRECT_URI,
+        "state": state,
+    }
+
+    url = (
+        "https://auth.mercadolivre.com.br/authorization?"
+        + urlencode(parametros)
+    )
+
+    return redirect(url)
+
+
 @app.route("/callback", methods=["GET"])
 def callback():
     erro = request.args.get("error")
     codigo = request.args.get("code")
+    state_recebido = request.args.get("state")
+    state_esperado = session.pop("oauth_state", None)
 
     if erro:
         return "Autorizacao nao concluida.", 400
 
-    if not codigo:
-        return "Callback acessado, mas nenhum codigo foi recebido.", 400
+    if not state_esperado or not state_recebido:
+        return "Estado OAuth ausente ou expirado.", 400
 
-    return "Retorno do Mercado Livre recebido com sucesso. Pode fechar esta pagina."
+    if not secrets.compare_digest(state_esperado, state_recebido):
+        return "Estado OAuth invalido.", 400
+
+    if not codigo:
+        return "Codigo de autorizacao nao recebido.", 400
+
+    return "State validado. Retorno recebido com sucesso."
 
 
 if __name__ == "__main__":
-    import os
-
     porta = int(os.environ.get("PORT", 10000))
     app.run(host="0.0.0.0", port=porta)
