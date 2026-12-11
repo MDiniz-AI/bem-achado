@@ -1,0 +1,19 @@
+# Python
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Banco de dados local
+database/*.db
+database/*.db-shm
+database/*.db-wal
+
+# Segredos e variáveis de ambiente
+.env
+.env.*
+
+# Temporários
+*.log
+.DS_Store
+config.yml
