@@ -137,3 +137,37 @@ def aguardar_processamento(
     raise TimeoutError(
         "Tempo limite de processamento atingido."
     )
+
+
+def consultar_container(container_id):
+
+    if not TOKEN:
+        raise RuntimeError("TOKEN_INSTA não encontrado.")
+
+    if not container_id or not str(container_id).strip():
+        raise ValueError("Identificador do contêiner inválido.")
+
+    url = f"https://graph.facebook.com/{container_id}"
+
+    resposta = requests.get(
+        url,
+        headers={
+            "Authorization": f"Bearer {TOKEN}"
+        },
+        params={
+            "fields": "id,status_code,status"
+        },
+        timeout=30
+    )
+
+    dados = resposta.json()
+
+    if not resposta.ok:
+        raise RuntimeError(
+            dados.get("error", {}).get(
+                "message",
+                "Erro ao consultar contêiner."
+            )
+        )
+
+    return dados

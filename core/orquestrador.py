@@ -16,7 +16,12 @@ from core.publicador_instagram import (
 )
 
 
-def executar_publicacao():
+def executar_publicacao(*, autorizar=False):
+
+    if not autorizar:
+        raise RuntimeError(
+            "Publicação real não autorizada."
+        )
 
     oferta = reservar_oferta("instagram")
 

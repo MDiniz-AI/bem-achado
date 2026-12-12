@@ -1,4 +1,4 @@
-
+from core.publicador_instagram import consultar_container
 from core.gerenciador_posts import listar_publicacoes_pendentes
 
 
@@ -40,6 +40,31 @@ def diagnosticar_publicacoes():
         print("-" * 50)
 
     print(f"\nTotal de registros: {len(publicacoes)}")
+
+
+def diagnosticar_container(container_id):
+
+    dados = consultar_container(container_id)
+
+    status = dados.get("status_code")
+
+    acoes = {
+        "IN_PROGRESS": "Aguardar processamento.",
+        "FINISHED": "Mídia pronta. Avaliar publicação.",
+        "PUBLISHED": "Localizar mídia publicada e reconciliar banco.",
+        "ERROR": "Investigar erro informado pela Meta.",
+        "EXPIRED": "Avaliar criação de novo contêiner."
+    }
+
+    return {
+        "container_id": container_id,
+        "status": status,
+        "detalhes": dados.get("status"),
+        "acao_recomendada": acoes.get(
+            status,
+            "Status desconhecido. Investigar manualmente."
+        )
+    }
 
 
 if __name__ == "__main__":

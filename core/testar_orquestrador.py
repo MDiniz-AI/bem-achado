@@ -60,8 +60,8 @@ def testar_orquestrador():
             ) as publicar_mock
         ):
 
-            media_id = executar_publicacao()
-
+            media_id = executar_publicacao(autorizar=True)
+            
             assert media_id == "media_simulada"
 
             publicar_mock.assert_called_once_with(

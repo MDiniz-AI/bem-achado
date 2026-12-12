@@ -66,7 +66,7 @@ def testar_falha(etapa, status_esperado):
             ) as falha_mock:
 
                 try:
-                    executar_publicacao()
+                    executar_publicacao(autorizar=True)
 
                 except TimeoutError as erro:
                     print(f"[OK] Falha capturada: {erro}")

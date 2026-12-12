@@ -83,7 +83,7 @@ def carregar_foto(url):
         foto = foto.convert("RGBA")
 
         foto.thumbnail(
-            (800, 460),
+            (900, 590),
             Image.Resampling.LANCZOS
         )
 
@@ -112,40 +112,45 @@ def gerar_post(produto, numero):
 
     draw = ImageDraw.Draw(imagem)
 
+    
     # CABEÇALHO
     draw.rectangle(
-        (0, 0, LARGURA, 180),
+        (0, 0, LARGURA, 140),
         fill=VINHO
     )
 
     draw.text(
-        (540, 65),
+        (540, 48),
         "BEM ACHADO",
-        font=fonte(65, True),
+        font=fonte(58, True),
         fill=BRANCO,
         anchor="mm"
     )
 
     draw.text(
-        (540, 135),
+        (540, 105),
         "Achados que facilitam sua vida",
-        font=fonte(28),
+        font=fonte(26),
         fill=CREME,
         anchor="mm"
     )
 
     # CATEGORIA
+    categoria_texto, f = texto_ajustado(
+        draw, categoria.upper(), 920, 30, True, 1
+    )
+
     draw.text(
-        (540, 220),
-        categoria.upper(),
-        font=fonte(28, True),
+        (540, 180),
+        categoria_texto,
+        font=f,
         fill=VINHO,
         anchor="mm"
     )
 
     # ÁREA DA FOTOGRAFIA
     draw.rounded_rectangle(
-        (70, 265, 1010, 765),
+        (50, 220, 1030, 850),
         radius=30,
         fill=BRANCO
     )
@@ -155,7 +160,7 @@ def gerar_post(produto, numero):
     if foto is not None:
 
         x = (LARGURA - foto.width) // 2
-        y = 265 + (500 - foto.height) // 2
+        y = 220 + (630 - foto.height) // 2
 
         imagem.paste(foto, (x, y), foto)
 
@@ -163,7 +168,7 @@ def gerar_post(produto, numero):
 
     else:
         draw.text(
-            (540, 515),
+            (540, 535),
             "Imagem indisponível",
             font=fonte(35),
             fill=VINHO,
@@ -172,58 +177,59 @@ def gerar_post(produto, numero):
 
     # NOME DO PRODUTO
     titulo, f = texto_ajustado(
-        draw, nome, 920, 52, True, 3
+        draw, nome, 940, 48, True, 2
     )
 
     draw.multiline_text(
-        (540, 865),
+        (540, 930),
         titulo,
         font=f,
         fill=TEXTO,
         anchor="mm",
         align="center",
-        spacing=8
+        spacing=6
     )
 
     # BENEFÍCIO
     beneficio, f = texto_ajustado(
         draw,
         problema or descricao or nome,
-        900,
-        35,
+        920,
+        34,
         False,
-        3
+        2
     )
 
     draw.multiline_text(
-        (540, 1035),
+        (540, 1040),
         beneficio,
         font=f,
         fill=TEXTO,
         anchor="mm",
         align="center",
-        spacing=8
+        spacing=6
     )
 
     # CHAMADA PARA AÇÃO
     draw.rounded_rectangle(
-        (100, 1140, 980, 1240),
+        (70, 1120, 1010, 1230),
         radius=30,
         fill=VINHO
     )
 
     draw.text(
-        (540, 1190),
-        "CONFIRA NA NOSSA VITRINE",
-        font=fonte(38, True),
+        (540, 1175),
+        "CONFIRA O LINK NA BIO",
+        font=fonte(42, True),
         fill=BRANCO,
         anchor="mm"
     )
 
+    # TRANSPARÊNCIA PUBLICITÁRIA
     draw.text(
         (540, 1290),
         "Publicidade | Link de afiliado",
-        font=fonte(25),
+        font=fonte(27),
         fill=TEXTO,
         anchor="mm"
     )
