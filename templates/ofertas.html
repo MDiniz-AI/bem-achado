@@ -1,0 +1,271 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Bem Achado | Ofertas</title>
+
+    <style>
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            min-height: 100vh;
+            font-family: Arial, sans-serif;
+            background: #f5efe6;
+            color: #382b2b;
+        }
+
+        header {
+            background: #722f37;
+            color: #f5efe6;
+            text-align: center;
+            padding: 40px 20px;
+        }
+
+        header h1 {
+            font-family: Georgia, serif;
+            font-size: 48px;
+            margin: 0;
+        }
+
+        header p {
+            letter-spacing: 2px;
+            font-size: 12px;
+        }
+
+        main {
+            max-width: 1100px;
+            margin: auto;
+            padding: 36px 24px;
+        }
+
+        main>h2 {
+            font-family: Georgia, serif;
+            font-size: 28px;
+            font-weight: normal;
+            margin: 0 0 26px;
+        }
+
+        .catalogo {
+            display: grid;
+            grid-template-columns: repeat(3, minmax(0, 1fr));
+            gap: 24px;
+        }
+
+        .produto {
+            display: flex;
+            flex-direction: column;
+            background: #ffffff;
+            border: 1px solid #e8dfd4;
+            border-radius: 18px;
+            padding: 18px;
+            box-shadow: 0 4px 16px #382b2b08;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+
+        .produto:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 10px 24px #382b2b15;
+        }
+
+        .produto img {
+            display: block;
+            width: 100%;
+            height: auto;
+            aspect-ratio: 1 / 1;
+            object-fit: contain;
+            background: #faf7f2;
+            border-radius: 12px;
+            margin-bottom: 20px;
+        }
+
+        .categoria {
+            align-self: flex-start;
+            background: #f5efe6;
+            color: #722f37;
+            font-size: 10px;
+            font-weight: bold;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            padding: 7px 10px;
+            border-radius: 6px;
+        }
+
+        .produto h2 {
+            font-family: Georgia, serif;
+            font-size: 22px;
+            line-height: 1.3;
+            margin: 14px 0 10px;
+        }
+
+        .produto p {
+            font-size: 14px;
+            line-height: 1.6;
+            color: #665b55;
+        }
+
+        .produto .plataforma {
+            font-size: 11px;
+            margin-top: auto;
+            padding-top: 12px;
+        }
+
+        .botao {
+            display: block;
+            background: #722f37;
+            color: white;
+            text-decoration: none;
+            text-align: center;
+            font-size: 14px;
+            font-weight: bold;
+            padding: 14px;
+            border-radius: 10px;
+            transition: background 0.2s;
+        }
+
+        .botao:hover {
+            background: #57232a;
+        }
+
+        .botao:focus-visible {
+            outline: 3px solid #b98c78;
+            outline-offset: 3px;
+        }
+
+        .vazio {
+            text-align: center;
+            padding: 50px 20px;
+            color: #665b55;
+        }
+
+        footer {
+            text-align: center;
+            padding: 30px 20px;
+            font-size: 12px;
+            line-height: 1.6;
+            color: #665b55;
+        }
+
+        @media (max-width: 900px) {
+            .catalogo {
+                grid-template-columns: repeat(2, minmax(0, 1fr));
+            }
+        }
+
+        @media (max-width: 600px) {
+            .catalogo {
+                grid-template-columns: 1fr;
+            }
+
+            header h1 {
+                font-size: 38px;
+            }
+
+            main {
+                padding: 26px 18px;
+            }
+
+            .produto {
+                width: 100%;
+                max-width: 400px;
+                margin: auto;
+            }
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+
+            .produto,
+            .botao {
+                transition: none;
+            }
+
+            .produto:hover {
+                transform: none;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <header>
+        <h1>bem achado</h1>
+        <p>ACHADOS QUE VALEM A PENA</p>
+    </header>
+
+    <main>
+
+        <h2>Nossos achados</h2>
+
+        {% if produtos %}
+
+        <section class="catalogo">
+
+            {% for produto in produtos %}
+
+            <article class="produto">
+
+                {% if produto.image_url %}
+                <img src="{{ produto.image_url }}" alt="{{ produto.nome }}" loading="lazy" referrerpolicy="no-referrer">
+                {% endif %}
+
+                <span class="categoria">
+                    {{ produto.categoria or "Achados" }}
+                </span>
+
+                <h2>{{ produto.nome }}</h2>
+
+                {% if produto.descricao %}
+                <p>{{ produto.descricao }}</p>
+                {% endif %}
+
+                <p class="plataforma">
+                    {% if produto.plataforma == "mercado_livre" %}
+                    Mercado Livre
+                    {% elif produto.plataforma == "shopee" %}
+                    Shopee
+                    {% endif %}
+                </p>
+
+                <a class="botao" href="{{ produto.affiliate_url }}" target="_blank" rel="sponsored noopener noreferrer">
+                    Conferir oferta
+                </a>
+
+            </article>
+
+            {% endfor %}
+
+        </section>
+
+        {% else %}
+
+        <div class="vazio">
+            <h3>Novos achados em breve!</h3>
+            <p>Estamos selecionando produtos para você.</p>
+        </div>
+
+        {% endif %}
+
+    </main>
+
+    <footer>
+        <p>
+            Podemos receber comissões por compras
+            realizadas através dos nossos links.
+        </p>
+
+        <p>
+            Preços e disponibilidade podem sofrer alterações.
+        </p>
+
+        <p>Bem Achado © 2026</p>
+    </footer>
+
+</body>
+
+</html>

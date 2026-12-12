@@ -4,7 +4,10 @@ import secrets
 from urllib.parse import urlencode
 from datetime import timedelta
 
-from flask import Flask, request, session, redirect
+import json
+from pathlib import Path
+
+from flask import Flask, request, session, redirect, render_template
 
 app = Flask(__name__)
 
@@ -78,6 +81,24 @@ def callback():
 
     return "State validado. Retorno recebido com sucesso."
 
+@app.route("/ofertas")
+def ofertas():
+    caminho = (
+        Path(__file__).resolve().parent
+        / "catalogo_publico.json"
+    )
+
+    produtos = []
+
+    if caminho.exists():
+        produtos = json.loads(
+            caminho.read_text(encoding="utf-8")
+        )
+
+    return render_template(
+        "ofertas.html",
+        produtos=produtos
+    )
 
 if __name__ == "__main__":
     porta = int(os.environ.get("PORT", 10000))

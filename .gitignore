@@ -17,3 +17,8 @@ database/*.db-wal
 *.log
 .DS_Store
 config.yml
+
+# Arquivos internos
+ofertas_reais.csv
+produtos_teste.csv
+/Nova pasta/
