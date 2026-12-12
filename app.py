@@ -3,11 +3,13 @@ import os
 import secrets
 from urllib.parse import urlencode
 from datetime import timedelta
-
+from dotenv import load_dotenv
 import json
 from pathlib import Path
 
 from flask import Flask, request, session, redirect, render_template
+
+load_dotenv(Path(__file__).resolve().parent / ".env")
 
 app = Flask(__name__)
 
