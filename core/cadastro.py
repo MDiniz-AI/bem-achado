@@ -18,7 +18,9 @@ def cadastrar_produto(
     categoria=None,
     descricao=None,
     problema_resolvido=None,
-    potencial_visual=None
+    potencial_visual=None,
+    *,
+    conexao=None
 ):
     if not nome or not nome.strip():
         raise ValueError("O nome do produto é obrigatório.")
@@ -28,7 +30,10 @@ def cadastrar_produto(
 
     normalizado = normalizar_nome(nome)
 
-    conexao = conectar()
+    conexao_propria = conexao is None
+
+    if conexao_propria:
+        conexao = conectar()
 
     try:
         existente = conexao.execute(
@@ -70,7 +75,8 @@ def cadastrar_produto(
             )
         )
 
-        conexao.commit()
+        if conexao_propria:
+            conexao.commit()
 
         return {
             "id": cursor.lastrowid,
@@ -79,11 +85,13 @@ def cadastrar_produto(
         }
 
     except Exception:
-        conexao.rollback()
+        if conexao_propria:
+            conexao.rollback()
         raise
 
     finally:
-        conexao.close()
+        if conexao_propria:
+            conexao.close()
 
 
 def cadastrar_oferta(
@@ -95,7 +103,9 @@ def cadastrar_oferta(
     shop_id=None,
     shop_name=None,
     shop_type=None,
-    image_url=None
+    image_url=None,
+    *,
+    conexao=None
 ):
     campos_obrigatorios = {
         "plataforma": plataforma,
@@ -107,10 +117,13 @@ def cadastrar_oferta(
         if not valor or not str(valor).strip():
             raise ValueError(f"O campo {campo} é obrigatório.")
 
-    conexao = conectar()
+    conexao_propria = conexao is None
+
+    if conexao_propria:
+        conexao = conectar()
 
     try:
-        cursor = conexao.execute(
+        conexao.execute(
             """
             INSERT INTO offers (
                 product_id,
@@ -150,8 +163,6 @@ def cadastrar_oferta(
             )
         )
 
-        conexao.commit()
-
         oferta = conexao.execute(
             """
             SELECT id
@@ -164,14 +175,19 @@ def cadastrar_oferta(
             )
         ).fetchone()
 
+        if conexao_propria:
+            conexao.commit()
+
         return oferta["id"]
 
     except Exception:
-        conexao.rollback()
+        if conexao_propria:
+            conexao.rollback()
         raise
 
     finally:
-        conexao.close()
+        if conexao_propria:
+            conexao.close()
 
 
 def registrar_snapshot(
@@ -183,9 +199,14 @@ def registrar_snapshot(
     vendas=None,
     avaliacao=None,
     desconto=None,
-    raw_json=None
+    raw_json=None,
+    *,
+    conexao=None
 ):
-    conexao = conectar()
+    conexao_propria = conexao is None
+
+    if conexao_propria:
+        conexao = conectar()
 
     try:
         cursor = conexao.execute(
@@ -216,15 +237,19 @@ def registrar_snapshot(
             )
         )
 
-        conexao.commit()
+        if conexao_propria:
+            conexao.commit()
+
         return cursor.lastrowid
 
     except Exception:
-        conexao.rollback()
+        if conexao_propria:
+            conexao.rollback()
         raise
 
     finally:
-        conexao.close()
+        if conexao_propria:
+            conexao.close()
 
 
 if __name__ == "__main__":
@@ -233,3 +258,4 @@ if __name__ == "__main__":
     print("- cadastrar_produto()")
     print("- cadastrar_oferta()")
     print("- registrar_snapshot()")
+    print("[INFO] Suporte a conexões compartilhadas.")
