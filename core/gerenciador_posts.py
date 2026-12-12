@@ -88,7 +88,19 @@ def reservar_oferta(plataforma="instagram"):
         conexao.close()
 
 
-def atualizar_post(post_id, **campos):
+
+TRANSICOES_PERMITIDAS = {
+    "pending": {"generated", "failed"},
+    "generated": {"uploaded", "failed"},
+    "uploaded": {"processing", "failed"},
+    "processing": {"publishing", "failed"},
+    "publishing": {"published"},
+    "published": set(),
+    "failed": set()
+}
+
+
+def atualizar_post(post_id, status_esperado, **campos):
 
     permitidos = {
         "status",
@@ -112,12 +124,72 @@ def atualizar_post(post_id, **campos):
     conexao = conectar()
 
     try:
+        conexao.execute("BEGIN IMMEDIATE")
+
+        post = conexao.execute("""
+            SELECT *
+            FROM posts
+            WHERE id = ?
+        """, (post_id,)).fetchone()
+
+        if post is None:
+            raise ValueError(
+                f"Publicação {post_id} não encontrada."
+            )
+
+        status_atual = post["status"]
+
+        if status_atual != status_esperado:
+            raise ValueError(
+                f"Status esperado: {status_esperado}. "
+                f"Status atual: {status_atual}."
+            )
+
+        novo_status = campos.get("status", status_atual)
+
+        if novo_status != status_atual:
+
+            permitidas = TRANSICOES_PERMITIDAS.get(
+                status_atual, set()
+            )
+
+            if novo_status not in permitidas:
+                raise ValueError(
+                    f"Transição inválida: "
+                    f"{status_atual} -> {novo_status}"
+                )
+
+        dados = dict(post)
+        dados.update(campos)
+
+        obrigatorios = {
+            "generated": ("caption",),
+            "uploaded": ("image_url",),
+            "processing": ("container_id",),
+            "publishing": ("container_id",),
+            "published": (
+                "external_post_id",
+                "published_at"
+            ),
+            "failed": ("error_message",)
+        }
+
+        for campo in obrigatorios.get(novo_status, ()):
+
+            valor = dados.get(campo)
+
+            if valor is None or not str(valor).strip():
+                raise ValueError(
+                    f"Campo obrigatório para "
+                    f"{novo_status}: {campo}"
+                )
+
         atribuicoes = ", ".join(
             f"{campo} = ?" for campo in campos
         )
 
         valores = list(campos.values())
-        valores.append(post_id)
+        valores.extend([post_id, status_esperado])
 
         cursor = conexao.execute(
             f"""
@@ -125,18 +197,22 @@ def atualizar_post(post_id, **campos):
             SET {atribuicoes},
                 updated_at = CURRENT_TIMESTAMP
             WHERE id = ?
+                AND status = ?
             """,
             valores
         )
 
         if cursor.rowcount != 1:
-            raise ValueError(
-                f"Publicação {post_id} não encontrada."
+            raise RuntimeError(
+                "Publicação alterada inesperadamente."
             )
 
         conexao.commit()
 
-        print(f"[OK] Publicação {post_id} atualizada.")
+        print(
+            f"[OK] Publicação {post_id}: "
+            f"{status_atual} -> {novo_status}"
+        )
 
     except Exception:
         conexao.rollback()

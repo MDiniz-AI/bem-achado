@@ -1,6 +1,8 @@
-
 from pathlib import Path
-
+from core.publicador_instagram import (
+    criar_midia,
+    aguardar_processamento
+)
 from core.catalogo import listar_ofertas_publicas
 from core.gerador_posts import gerar_post
 from core.hospedagem import hospedar_imagem
@@ -42,6 +44,20 @@ def executar_simulacao():
     image_url = hospedar_imagem(imagem_teste)
 
     print(f"[OK] Imagem de teste hospedada: {image_url}")
+    
+    print("\n[INFO] Criando contêiner no Instagram...")
+
+    container_id = criar_midia(
+        image_url,
+        "Teste interno de integração Bem Achado."
+    )
+
+    print("\n[INFO] Aguardando processamento...")
+
+    aguardar_processamento(container_id)
+
+    print("[OK] Mídia pronta para publicação.")
+    print(f"[OK] Container ID: {container_id}")
 
     print("\n===== RESULTADO DA SIMULAÇÃO =====\n")
 
