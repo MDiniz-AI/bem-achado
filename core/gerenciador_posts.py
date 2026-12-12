@@ -220,3 +220,34 @@ def atualizar_post(post_id, status_esperado, **campos):
 
     finally:
         conexao.close()
+
+
+def listar_publicacoes_pendentes(plataforma="instagram"):
+
+    conexao = conectar()
+
+    try:
+        registros = conexao.execute("""
+            SELECT
+                pub.*,
+                p.name AS nome_produto
+
+            FROM posts pub
+
+            JOIN offers o
+                ON o.id = pub.offer_id
+
+            JOIN products p
+                ON p.id = o.product_id
+
+            WHERE pub.platform = ?
+                AND pub.status != 'published'
+
+            ORDER BY pub.created_at ASC, pub.id ASC
+
+        """, (plataforma,)).fetchall()
+
+        return [dict(registro) for registro in registros]
+
+    finally:
+        conexao.close()
