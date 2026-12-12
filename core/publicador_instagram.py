@@ -1,4 +1,4 @@
-
+import time
 import os
 import requests
 from pathlib import Path
@@ -78,4 +78,62 @@ def publicar_post(image_url, legenda):
         legenda
     )
 
+    aguardar_processamento(container_id)
+
     return publicar_midia(container_id)
+
+
+def aguardar_processamento(
+    container_id,
+    tentativas=30,
+    intervalo=5
+):
+
+    if not TOKEN:
+        raise RuntimeError("TOKEN_INSTA não encontrado.")
+
+    url = f"https://graph.facebook.com/{container_id}"
+
+    for tentativa in range(1, tentativas + 1):
+
+        resposta = requests.get(
+            url,
+            headers={
+                "Authorization": f"Bearer {TOKEN}"
+            },
+            params={
+                "fields": "status_code"
+            },
+            timeout=30
+        )
+
+        dados = resposta.json()
+
+        if not resposta.ok:
+            raise RuntimeError(
+                dados.get("error", {}).get(
+                    "message", "Erro ao consultar mídia."
+                )
+            )
+
+        status = dados.get("status_code")
+
+        print(
+            f"[INFO] Processamento "
+            f"{tentativa}/{tentativas}: {status}"
+        )
+
+        if status == "FINISHED":
+            return True
+
+        if status in ("ERROR", "EXPIRED", "PUBLISHED"):
+            raise RuntimeError(
+                f"Contêiner indisponível: {status}"
+            )
+
+        if tentativa < tentativas:
+            time.sleep(intervalo)
+
+    raise TimeoutError(
+        "Tempo limite de processamento atingido."
+    )
