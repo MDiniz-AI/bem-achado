@@ -95,6 +95,8 @@ def carregar_foto(url):
 
 
 def gerar_post(produto, numero):
+    
+    SAIDA.mkdir(parents=True, exist_ok=True)
 
     nome = produto["nome"]
     categoria = produto.get("categoria") or "Achados"
@@ -227,8 +229,14 @@ def gerar_post(produto, numero):
     )
 
     # SALVAR ARTE
-    arquivo_imagem = SAIDA / f"post_{numero:03d}.png"
-    imagem.save(arquivo_imagem)
+    arquivo_imagem = SAIDA / f"post_{numero:03d}.jpg"
+
+    imagem.save(
+        arquivo_imagem,
+        format="JPEG",
+        quality=95,
+        optimize=True
+    )
 
     # INSTAGRAM
     legenda = (
@@ -264,6 +272,15 @@ def gerar_post(produto, numero):
     )
 
     print(f"[OK] Post gerado: {nome}")
+    
+    return {
+        "produto": nome,
+        "arquivo_imagem": arquivo_imagem,
+        "legenda": legenda,
+        "mensagem": mensagem,
+        "affiliate_url": link,
+        "foto_disponivel": foto is not None
+    }
 
 def main():
 

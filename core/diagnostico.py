@@ -1,5 +1,5 @@
 
-from database import conectar
+from core.database import conectar
 
 
 def verificar_tabelas(conexao):

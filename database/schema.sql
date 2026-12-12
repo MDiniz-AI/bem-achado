@@ -143,6 +143,26 @@ CREATE TABLE IF NOT EXISTS posts (
     earned_commission REAL DEFAULT 0
         CHECK (earned_commission >= 0),
 
+        -- Controle da automação
+    status TEXT NOT NULL DEFAULT 'pending'
+        CHECK (
+            status IN (
+                'pending',
+                'generated',
+                'uploaded',
+                'processing',
+                'publishing',
+                'published',
+                'failed'
+            )
+        ),
+
+    external_post_id TEXT,
+    container_id TEXT,
+    image_url TEXT,
+    caption TEXT,
+    error_message TEXT,
+
     published_at TEXT,
 
     created_at TEXT DEFAULT CURRENT_TIMESTAMP,
@@ -272,6 +292,21 @@ JOIN offer_snapshots s
 
 WHERE p.status != 'discarded';
 
+CREATE INDEX IF NOT EXISTS
+    idx_posts_offer_platform_status
+ON posts (
+    offer_id,
+    platform,
+    status
+);
+
+CREATE UNIQUE INDEX IF NOT EXISTS
+    idx_posts_external_id
+ON posts (
+    platform,
+    external_post_id
+)
+WHERE external_post_id IS NOT NULL;
 
 -- =========================================
 -- FIM DO SCHEMA

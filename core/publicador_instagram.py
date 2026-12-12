@@ -1,0 +1,81 @@
+
+import os
+import requests
+from pathlib import Path
+from dotenv import load_dotenv
+
+BASE_DIR = Path(__file__).resolve().parent.parent
+load_dotenv(BASE_DIR / ".env")
+
+TOKEN = os.getenv("TOKEN_INSTA")
+INSTAGRAM_ID = "17841471638766063"
+
+API_URL = f"https://graph.facebook.com/{INSTAGRAM_ID}"
+
+
+def requisicao(endpoint, dados):
+
+    if not TOKEN:
+        raise RuntimeError("TOKEN_INSTA não encontrado.")
+
+    resposta = requests.post(
+        f"{API_URL}/{endpoint}",
+        headers={
+            "Authorization": f"Bearer {TOKEN}"
+        },
+        data=dados,
+        timeout=60
+    )
+
+    resultado = resposta.json()
+
+    if not resposta.ok:
+        erro = resultado.get("error", {})
+        raise RuntimeError(
+            erro.get("message", "Erro na API da Meta.")
+        )
+
+    return resultado
+
+
+def criar_midia(image_url, legenda):
+
+    dados = requisicao(
+        "media",
+        {
+            "image_url": image_url,
+            "caption": legenda
+        }
+    )
+
+    container_id = dados["id"]
+
+    print(f"[OK] Mídia criada: {container_id}")
+
+    return container_id
+
+
+def publicar_midia(container_id):
+
+    dados = requisicao(
+        "media_publish",
+        {
+            "creation_id": container_id
+        }
+    )
+
+    media_id = dados["id"]
+
+    print(f"[OK] Publicação realizada: {media_id}")
+
+    return media_id
+
+
+def publicar_post(image_url, legenda):
+
+    container_id = criar_midia(
+        image_url,
+        legenda
+    )
+
+    return publicar_midia(container_id)
