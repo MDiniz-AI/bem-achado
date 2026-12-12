@@ -1,12 +1,8 @@
 
-import sqlite3
 import re
 import unicodedata
-from pathlib import Path
 
-
-BASE_DIR = Path(__file__).resolve().parent.parent
-DATABASE_PATH = BASE_DIR / "database" / "bem_achado.db"
+from core.database import conectar
 
 
 def normalizar_nome(nome):
@@ -15,14 +11,6 @@ def normalizar_nome(nome):
     texto = texto.lower()
     texto = re.sub(r"[^a-z0-9]+", " ", texto)
     return texto.strip()
-
-
-def conectar():
-    conexao = sqlite3.connect(DATABASE_PATH, timeout=5)
-    conexao.row_factory = sqlite3.Row
-    conexao.execute("PRAGMA foreign_keys = ON")
-    conexao.execute("PRAGMA busy_timeout = 5000")
-    return conexao
 
 
 def cadastrar_produto(
