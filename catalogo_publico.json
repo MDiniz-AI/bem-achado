@@ -1,5 +1,19 @@
 [
     {
+        "codigo": "BA010",
+        "nome": "Cafeteira Elétrica Electrolux ECM10",
+        "categoria": "Cafeteiras",
+        "descricao": "A Cafeteira Elétrica Electrolux ECM10 oferece até 15 xícaras, graças à capacidade de 600 ml, além de deixar sua cozinha muito mais bonita, com seus detalhes modernos em aço inox escovado.",
+        "problema_resolvido": "Você pode obter até 15 cafezinhos (equivalente a xícaras de café de 40 ml) a cada preparo com a jarra de 600 ml.",
+        "plataforma": "mercado_livre",
+        "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_639639-MLA106673765625_022026-F.webp",
+        "affiliate_url": "https://meli.la/2t1NYKP",
+        "preco_min": 121.9,
+        "preco_max": 121.9,
+        "desconto": 45.0,
+        "atualizado_em": "2026-12-14 13:18:14"
+    },
+    {
         "codigo": "BA009",
         "nome": "Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1",
         "categoria": "Aspiradores",
