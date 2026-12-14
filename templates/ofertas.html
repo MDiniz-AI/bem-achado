@@ -1,165 +1,455 @@
+
 <!DOCTYPE html>
 <html lang="pt-BR">
 
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    <title>Bem Achado | Ofertas</title>
+    <meta charset="UTF-8">
+
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <meta name="description"
+          content="Encontre produtos úteis e descubra novos achados para facilitar seu dia a dia.">
+
+    <meta name="theme-color" content="#722f37">
+
+    <title>Bem Achado | Descubra nossos achados</title>
 
     <style>
+
+        :root {
+            --vinho: #722f37;
+            --vinho-escuro: #57232a;
+            --creme: #f5efe6;
+            --texto: #382b2b;
+            --borda: #e8dfd4;
+            --suave: #665b55;
+            --branco: #ffffff;
+        }
+
         * {
             box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
         }
 
         body {
             margin: 0;
             min-height: 100vh;
             font-family: Arial, sans-serif;
-            background: #f5efe6;
-            color: #382b2b;
+            background: var(--creme);
+            color: var(--texto);
         }
 
+        button,
+        input,
+        select {
+            font: inherit;
+        }
+
+        button {
+            cursor: pointer;
+        }
+
+        button,
+        a,
+        input,
+        select,
+        summary {
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        :focus-visible {
+            outline: 3px solid #b98c78;
+            outline-offset: 3px;
+        }
+
+        [hidden] {
+            display: none !important;
+        }
+
+
+        /* IDENTIDADE VISUAL */
+
         header {
-            background: #722f37;
-            color: #f5efe6;
+            background: var(--vinho);
+            color: var(--creme);
             text-align: center;
-            padding: 40px 20px;
+            padding: 32px 20px 38px;
         }
 
         header h1 {
             font-family: Georgia, serif;
-            font-size: 48px;
+            font-size: 46px;
+            font-weight: bold;
             margin: 0;
         }
 
         header p {
             letter-spacing: 2px;
-            font-size: 12px;
+            font-size: 11px;
+            margin: 12px 0 0;
         }
+
+
+        /* CONTEUDO PRINCIPAL */
 
         main {
-            max-width: 1100px;
+            max-width: 1280px;
             margin: auto;
-            padding: 36px 24px;
+            padding: 0 24px 40px;
         }
 
-        main>h2 {
-            font-family: Georgia, serif;
-            font-size: 28px;
-            font-weight: normal;
-            margin: 0 0 26px;
+
+        /* BUSCA */
+
+        .descoberta {
+            position: relative;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 16px;
+            padding: 24px;
+            margin-top: -18px;
+            box-shadow: 0 5px 20px #382b2b08;
         }
+
+        .descoberta h2 {
+            font-family: Georgia, serif;
+            font-size: 25px;
+            font-weight: normal;
+            margin: 0 0 8px;
+        }
+
+        .descoberta p {
+            font-size: 13px;
+            color: var(--suave);
+            line-height: 1.5;
+            margin: 0 0 18px;
+        }
+
+        .busca {
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            background: #faf7f2;
+            border: 1px solid var(--borda);
+            border-radius: 10px;
+            padding: 0 14px;
+        }
+
+        .busca svg {
+            width: 21px;
+            height: 21px;
+            color: var(--vinho);
+            flex-shrink: 0;
+        }
+
+        .busca input {
+            min-width: 0;
+            width: 100%;
+            border: 0;
+            background: transparent;
+            color: var(--texto);
+            padding: 16px 0;
+            font-size: 16px;
+            outline: none;
+        }
+
+        .busca:focus-within {
+            outline: 2px solid var(--vinho);
+        }
+
+        .limpar-busca {
+            border: 0;
+            background: transparent;
+            color: var(--suave);
+            font-size: 24px;
+            padding: 5px;
+        }
+
+
+        /* CATEGORIAS */
+
+        .categorias {
+            display: flex;
+            gap: 9px;
+            overflow-x: auto;
+            padding: 18px 2px 8px;
+            scrollbar-width: thin;
+        }
+
+        .filtro-categoria {
+            flex-shrink: 0;
+            border: 1px solid var(--borda);
+            border-radius: 30px;
+            background: var(--branco);
+            color: var(--texto);
+            padding: 10px 17px;
+            font-size: 13px;
+            font-weight: bold;
+            white-space: nowrap;
+        }
+
+        .filtro-categoria:hover {
+            border-color: var(--vinho);
+        }
+
+        .filtro-categoria.selecionado {
+            background: var(--vinho);
+            border-color: var(--vinho);
+            color: var(--branco);
+        }
+
+
+        /* CONTROLES DO CATALOGO */
+
+        .catalogo-topo {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 15px;
+            margin: 28px 0 20px;
+        }
+
+        .catalogo-topo h2 {
+            font-family: Georgia, serif;
+            font-size: 26px;
+            font-weight: normal;
+            margin: 0 0 6px;
+        }
+
+        .contador {
+            font-size: 12px;
+            color: var(--suave);
+            margin: 0;
+        }
+
+        .plataforma-filtro {
+            border: 1px solid var(--borda);
+            background: var(--branco);
+            color: var(--texto);
+            padding: 11px;
+            border-radius: 8px;
+            font-size: 13px;
+            max-width: 180px;
+        }
+
+
+        /* GRADE DE PRODUTOS */
 
         .catalogo {
             display: grid;
-            grid-template-columns: repeat(3, minmax(0, 1fr));
-            gap: 24px;
+            grid-template-columns:
+                repeat(4, minmax(0, 1fr));
+            gap: 18px;
+            align-items: stretch;
         }
 
         .produto {
             display: flex;
             flex-direction: column;
-            background: #ffffff;
-            border: 1px solid #e8dfd4;
-            border-radius: 18px;
-            padding: 18px;
-            box-shadow: 0 4px 16px #382b2b08;
-            transition: transform 0.2s, box-shadow 0.2s;
+            min-width: 0;
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
+            overflow: hidden;
+            box-shadow: 0 4px 16px #382b2b06;
+            transition:
+                transform .2s,
+                box-shadow .2s;
         }
 
         .produto:hover {
-            transform: translateY(-4px);
-            box-shadow: 0 10px 24px #382b2b15;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px #382b2b12;
         }
 
-        .produto img {
+        .imagem {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+            aspect-ratio: 1 / 1;
+            padding: 12px;
+            background: #ffffff;
+            border-bottom: 1px solid #f0ebe5;
+        }
+
+        .imagem img {
             display: block;
             width: 100%;
-            height: auto;
-            aspect-ratio: 1 / 1;
+            height: 100%;
             object-fit: contain;
-            background: #faf7f2;
-            border-radius: 12px;
-            margin-bottom: 20px;
+        }
+
+        .sem-imagem {
+            font-size: 13px;
+            color: var(--suave);
+            text-align: center;
+        }
+
+        .produto-conteudo {
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+            padding: 16px;
         }
 
         .categoria {
             align-self: flex-start;
-            background: #f5efe6;
-            color: #722f37;
+            background: var(--creme);
+            color: var(--vinho);
             font-size: 10px;
             font-weight: bold;
-            letter-spacing: 1px;
-            text-transform: uppercase;
-            padding: 7px 10px;
-            border-radius: 6px;
+            padding: 6px 8px;
+            border-radius: 5px;
+            overflow-wrap: anywhere;
         }
 
-        .produto h2 {
-            font-family: Georgia, serif;
-            font-size: 22px;
-            line-height: 1.3;
-            margin: 14px 0 10px;
-        }
-
-        .produto p {
-            font-size: 14px;
-            line-height: 1.6;
-            color: #665b55;
-        }
-
-        .produto .plataforma {
+        .codigo {
             font-size: 11px;
+            color: var(--suave);
+            margin: 9px 0 0;
+        }
+
+        .produto h3 {
+            font-family: Georgia, serif;
+            font-size: 19px;
+            line-height: 1.35;
+            margin: 12px 0;
+            overflow-wrap: anywhere;
+        }
+
+        .descricao {
+            margin: 0 0 14px;
+        }
+
+        .descricao summary {
+            cursor: pointer;
+            color: var(--vinho);
+            font-size: 12px;
+            font-weight: bold;
+        }
+
+        .descricao p {
+            font-size: 13px;
+            line-height: 1.6;
+            color: var(--suave);
+            overflow-wrap: anywhere;
+        }
+
+        .produto-rodape {
             margin-top: auto;
-            padding-top: 12px;
+        }
+
+        .plataforma {
+            font-size: 11px;
+            color: var(--suave);
+            margin: 12px 0;
         }
 
         .botao {
-            display: block;
-            background: #722f37;
-            color: white;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            background: var(--vinho);
+            color: var(--branco);
             text-decoration: none;
             text-align: center;
-            font-size: 14px;
+            font-size: 13px;
             font-weight: bold;
-            padding: 14px;
-            border-radius: 10px;
-            transition: background 0.2s;
+            min-height: 44px;
+            padding: 12px 8px;
+            border-radius: 8px;
+            transition: background .2s;
         }
 
         .botao:hover {
-            background: #57232a;
+            background: var(--vinho-escuro);
         }
 
-        .botao:focus-visible {
-            outline: 3px solid #b98c78;
-            outline-offset: 3px;
+        .botao svg {
+            width: 14px;
+            height: 14px;
+            flex-shrink: 0;
         }
+
+
+        /* ESTADOS VAZIOS */
 
         .vazio {
             text-align: center;
-            padding: 50px 20px;
-            color: #665b55;
+            padding: 45px 20px;
+            color: var(--suave);
+            background: var(--branco);
+            border: 1px solid var(--borda);
+            border-radius: 14px;
         }
+
+        .vazio h3 {
+            font-family: Georgia, serif;
+            color: var(--texto);
+            font-size: 23px;
+        }
+
+        .vazio p {
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .restaurar {
+            background: var(--vinho);
+            color: var(--branco);
+            border: 0;
+            border-radius: 8px;
+            padding: 13px 20px;
+            font-weight: bold;
+            font-size: 13px;
+        }
+
+
+        /* RODAPE */
 
         footer {
+            border-top: 1px solid var(--borda);
             text-align: center;
-            padding: 30px 20px;
+            padding: 28px 20px;
             font-size: 12px;
             line-height: 1.6;
-            color: #665b55;
+            color: var(--suave);
         }
 
-        @media (max-width: 900px) {
+        footer strong {
+            display: block;
+            font-family: Georgia, serif;
+            font-size: 24px;
+            color: var(--vinho);
+            margin-bottom: 15px;
+        }
+
+
+        /* TABLETS */
+
+        @media (max-width: 1000px) {
+
             .catalogo {
-                grid-template-columns: repeat(2, minmax(0, 1fr));
+                grid-template-columns:
+                    repeat(3, minmax(0, 1fr));
             }
         }
 
-        @media (max-width: 600px) {
-            .catalogo {
-                grid-template-columns: 1fr;
+
+        /* CELULARES */
+
+        @media (max-width: 700px) {
+
+            header {
+                padding: 25px 15px 35px;
             }
 
             header h1 {
@@ -167,17 +457,72 @@
             }
 
             main {
-                padding: 26px 18px;
+                padding: 0 12px 25px;
+            }
+
+            .descoberta {
+                padding: 18px 14px;
+            }
+
+            .descoberta h2 {
+                font-size: 22px;
+            }
+
+            .catalogo {
+                grid-template-columns:
+                    repeat(2, minmax(0, 1fr));
+                gap: 10px;
+            }
+
+            .catalogo-topo {
+                margin: 22px 0 15px;
+            }
+
+            .catalogo-topo h2 {
+                font-size: 22px;
+            }
+
+            .plataforma-filtro {
+                max-width: 140px;
+                font-size: 12px;
             }
 
             .produto {
-                width: 100%;
-                max-width: 400px;
-                margin: auto;
+                border-radius: 10px;
+            }
+
+            .imagem {
+                padding: 7px;
+            }
+
+            .produto-conteudo {
+                padding: 11px;
+            }
+
+            .produto h3 {
+                font-size: 15px;
+                margin: 10px 0;
+            }
+
+            .categoria {
+                font-size: 9px;
+            }
+
+            .botao {
+                font-size: 12px;
+            }
+
+            .botao svg {
+                display: none;
             }
         }
 
+
         @media (prefers-reduced-motion: reduce) {
+
+            html {
+                scroll-behavior: auto;
+            }
 
             .produto,
             .botao {
@@ -188,53 +533,296 @@
                 transform: none;
             }
         }
+
     </style>
+
 </head>
 
 <body>
 
+
+    <!-- IDENTIDADE -->
+
     <header>
+
         <h1>bem achado</h1>
+
         <p>ACHADOS QUE VALEM A PENA</p>
+
     </header>
+
 
     <main>
 
-        <h2>Nossos achados</h2>
+
+        <!-- BUSCA E DESCOBERTA -->
+
+        <section class="descoberta">
+
+            <h2>Qual achado você procura?</h2>
+
+            <p>
+                Viu um produto nas nossas redes?
+                Encontre aqui ou descubra outros achados.
+            </p>
+
+            <div class="busca">
+
+                <svg viewBox="0 0 24 24"
+                     fill="none"
+                     stroke="currentColor"
+                     stroke-width="2"
+                     aria-hidden="true">
+
+                    <circle cx="11"
+                            cy="11"
+                            r="7"/>
+
+                    <path d="m20 20-4-4"/>
+
+                </svg>
+
+                <input id="buscar"
+                       type="search"
+                       placeholder="Buscar produto..."
+                       aria-label="Buscar produtos"
+                       autocomplete="off">
+
+                <button id="limparBusca"
+                        class="limpar-busca"
+                        type="button"
+                        aria-label="Limpar busca"
+                        hidden>
+
+                    &times;
+
+                </button>
+
+            </div>
+
+
+            <!-- CATEGORIAS DINAMICAS -->
+
+            <div class="categorias"
+                 id="categorias"
+                 aria-label="Categorias">
+
+                <button type="button"
+                        class="filtro-categoria selecionado"
+                        data-categoria=""
+                        aria-pressed="true">
+
+                    Todos
+
+                </button>
+
+                {% for categoria in produtos
+                    |map(attribute='categoria')
+                    |select
+                    |unique
+                    |sort %}
+
+                <button type="button"
+                        class="filtro-categoria"
+                        data-categoria="{{ categoria }}"
+                        aria-pressed="false">
+
+                    {{ categoria }}
+
+                </button>
+
+                {% endfor %}
+
+            </div>
+
+        </section>
+
+
+        <!-- CABECALHO DO CATALOGO -->
+
+        <div class="catalogo-topo">
+
+            <div>
+
+                <h2 id="tituloCatalogo">
+                    Últimos achados
+                </h2>
+
+                <p class="contador"
+                   id="contador"
+                   aria-live="polite">
+
+                    {{ produtos|length }} ofertas
+
+                </p>
+
+            </div>
+
+            <select id="plataforma"
+                    class="plataforma-filtro"
+                    aria-label="Filtrar por loja">
+
+                <option value="">
+                    Todas as lojas
+                </option>
+
+                <option value="mercado_livre">
+                    Mercado Livre
+                </option>
+
+                <option value="shopee">
+                    Shopee
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- PRODUTOS -->
 
         {% if produtos %}
 
-        <section class="catalogo">
+        <section class="catalogo" id="catalogo">
 
             {% for produto in produtos %}
 
-            <article class="produto">
+            <article class="produto"
 
-                {% if produto.image_url %}
-                <img src="{{ produto.image_url }}" alt="{{ produto.nome }}" loading="lazy" referrerpolicy="no-referrer">
-                {% endif %}
+                     data-nome="{{ produto.nome }}"
 
-                <span class="categoria">
-                    {{ produto.categoria or "Achados" }}
-                </span>
+                     data-categoria="{{ produto.categoria or 'Achados' }}"
 
-                <h2>{{ produto.nome }}</h2>
+                     data-descricao="{{ produto.descricao or '' }}"
 
-                {% if produto.descricao %}
-                <p>{{ produto.descricao }}</p>
-                {% endif %}
+                     data-problema="{{ produto.problema_resolvido or '' }}"
 
-                <p class="plataforma">
-                    {% if produto.plataforma == "mercado_livre" %}
-                    Mercado Livre
-                    {% elif produto.plataforma == "shopee" %}
-                    Shopee
+                     data-plataforma="{{ produto.plataforma }}"
+
+                     data-codigo="{{ produto.codigo or '' }}">
+
+
+                <!-- IMAGEM -->
+
+                <div class="imagem">
+
+                    {% if produto.image_url %}
+
+                    <img src="{{ produto.image_url }}"
+
+                         alt="{{ produto.nome }}"
+
+                         loading="{{ 'eager' if loop.index <= 4 else 'lazy' }}"
+
+                         decoding="async"
+
+                         referrerpolicy="no-referrer">
+
+                    {% else %}
+
+                    <span class="sem-imagem">
+                        Imagem indisponível
+                    </span>
+
                     {% endif %}
-                </p>
 
-                <a class="botao" href="{{ produto.affiliate_url }}" target="_blank" rel="sponsored noopener noreferrer">
-                    Conferir oferta
-                </a>
+                </div>
+
+
+                <div class="produto-conteudo">
+
+                    <span class="categoria">
+
+                        {{ produto.categoria or "Achados" }}
+
+                    </span>
+
+                    {% if produto.codigo %}
+
+                    <p class="codigo">
+
+                        Código: {{ produto.codigo }}
+
+                    </p>
+
+                    {% endif %}
+
+
+                    <h3>{{ produto.nome }}</h3>
+
+
+                    {% if produto.descricao or produto.problema_resolvido %}
+
+                    <details class="descricao">
+
+                        <summary>Sobre o produto</summary>
+
+                        {% if produto.descricao %}
+
+                        <p>{{ produto.descricao }}</p>
+
+                        {% endif %}
+
+                        {% if produto.problema_resolvido
+                            and produto.problema_resolvido != produto.descricao %}
+
+                        <p>{{ produto.problema_resolvido }}</p>
+
+                        {% endif %}
+
+                    </details>
+
+                    {% endif %}
+
+
+                    <div class="produto-rodape">
+
+                        <p class="plataforma">
+
+                            {% if produto.plataforma == "mercado_livre" %}
+
+                                Mercado Livre
+
+                            {% elif produto.plataforma == "shopee" %}
+
+                                Shopee
+
+                            {% else %}
+
+                                {{ produto.plataforma }}
+
+                            {% endif %}
+
+                        </p>
+
+
+                        <a class="botao"
+
+                           href="{{ produto.affiliate_url }}"
+
+                           target="_blank"
+
+                           rel="sponsored noopener noreferrer"
+
+                           aria-label="Conferir oferta de {{ produto.nome }}">
+
+                            Conferir oferta
+
+                            <svg viewBox="0 0 24 24"
+                                 fill="none"
+                                 stroke="currentColor"
+                                 stroke-width="2"
+                                 aria-hidden="true">
+
+                                <path d="M7 17 17 7M7 7h10v10"/>
+
+                            </svg>
+
+                        </a>
+
+                    </div>
+
+                </div>
 
             </article>
 
@@ -242,29 +830,391 @@
 
         </section>
 
+
+        <!-- NENHUM RESULTADO -->
+
+        <section class="vazio"
+                 id="semResultados"
+                 hidden>
+
+            <h3>Nenhum achado encontrado</h3>
+
+            <p>
+                Tente outro nome ou explore
+                nossas categorias.
+            </p>
+
+            <button class="restaurar"
+                    id="restaurar"
+                    type="button">
+
+                Ver todos os achados
+
+            </button>
+
+        </section>
+
+
         {% else %}
 
-        <div class="vazio">
+        <section class="vazio">
+
             <h3>Novos achados em breve!</h3>
-            <p>Estamos selecionando produtos para você.</p>
-        </div>
+
+            <p>
+                Estamos selecionando produtos para você.
+            </p>
+
+        </section>
 
         {% endif %}
 
     </main>
 
+
+    <!-- TRANSPARENCIA -->
+
     <footer>
+
+        <strong>bem achado</strong>
+
         <p>
             Podemos receber comissões por compras
             realizadas através dos nossos links.
         </p>
 
         <p>
-            Preços e disponibilidade podem sofrer alterações.
+            Preços e disponibilidade podem
+            sofrer alterações.
         </p>
 
-        <p>Bem Achado © 2026</p>
+        <p>
+            Bem Achado © 2026
+        </p>
+
     </footer>
+
+
+    <script>
+
+        const busca = document.getElementById('buscar');
+
+        const plataforma = document.getElementById('plataforma');
+
+        const limparBusca = document.getElementById('limparBusca');
+
+        const contador = document.getElementById('contador');
+
+        const titulo = document.getElementById('tituloCatalogo');
+
+        const semResultados = document.getElementById('semResultados');
+
+        const restaurar = document.getElementById('restaurar');
+
+        const produtos = Array.from(
+            document.querySelectorAll('.produto')
+        );
+
+        const categorias = Array.from(
+            document.querySelectorAll('.filtro-categoria')
+        );
+
+        let categoriaAtual = '';
+
+
+        // IGNORAR ACENTOS E MAIUSCULAS
+
+        function normalizar(valor) {
+
+            return String(valor || '')
+                .normalize('NFD')
+                .replace(/[\u0300-\u036f]/g, '')
+                .toLowerCase()
+                .trim();
+        }
+
+
+        // PREPARAR INDICE DE BUSCA
+
+        produtos.forEach(produto => {
+
+            produto.dataset.indice = normalizar([
+
+                produto.dataset.nome,
+
+                produto.dataset.categoria,
+
+                produto.dataset.descricao,
+
+                produto.dataset.problema,
+
+                produto.dataset.codigo,
+
+                produto.dataset.plataforma
+
+            ].join(' '));
+
+        });
+
+
+        // FILTRAR PRODUTOS
+
+        function filtrarProdutos() {
+
+            const pesquisa = normalizar(busca.value);
+
+            const termos = pesquisa
+                .split(/\s+/)
+                .filter(Boolean);
+
+            const loja = plataforma.value;
+
+            let encontrados = 0;
+
+            produtos.forEach(produto => {
+
+                const correspondeBusca = termos.every(
+
+                    termo => produto.dataset.indice.includes(termo)
+
+                );
+
+                const correspondeCategoria = (
+
+                    !categoriaAtual ||
+
+                    normalizar(produto.dataset.categoria) ===
+
+                    normalizar(categoriaAtual)
+
+                );
+
+                const correspondeLoja = (
+
+                    !loja ||
+
+                    produto.dataset.plataforma === loja
+
+                );
+
+                const mostrar = (
+
+                    correspondeBusca &&
+
+                    correspondeCategoria &&
+
+                    correspondeLoja
+
+                );
+
+                produto.hidden = !mostrar;
+
+                if (mostrar) {
+
+                    encontrados++;
+
+                }
+
+            });
+
+
+            // ATUALIZAR INTERFACE
+
+            contador.textContent =
+
+                encontrados +
+
+                (encontrados === 1 ? ' oferta' : ' ofertas');
+
+
+            if (pesquisa) {
+
+                titulo.textContent = 'Resultados da busca';
+
+            } else if (categoriaAtual) {
+
+                titulo.textContent = categoriaAtual;
+
+            } else if (loja) {
+
+                titulo.textContent =
+
+                    loja === 'mercado_livre'
+
+                    ? 'Mercado Livre'
+
+                    : 'Shopee';
+
+            } else {
+
+                titulo.textContent = 'Últimos achados';
+
+            }
+
+
+            limparBusca.hidden = !busca.value;
+
+
+            if (semResultados) {
+
+                semResultados.hidden = encontrados !== 0;
+
+            }
+
+        }
+
+
+        // SELECIONAR CATEGORIA
+
+        function selecionarCategoria(categoria) {
+
+            categoriaAtual = categoria;
+
+            categorias.forEach(botao => {
+
+                const selecionado = (
+
+                    botao.dataset.categoria === categoriaAtual
+
+                );
+
+                botao.classList.toggle(
+
+                    'selecionado',
+
+                    selecionado
+
+                );
+
+                botao.setAttribute(
+
+                    'aria-pressed',
+
+                    String(selecionado)
+
+                );
+
+            });
+
+            filtrarProdutos();
+
+        }
+
+
+        // RESTAURAR CATALOGO
+
+        function restaurarCatalogo() {
+
+            busca.value = '';
+
+            plataforma.value = '';
+
+            selecionarCategoria('');
+
+        }
+
+
+        // EVENTOS
+
+        busca.addEventListener(
+
+            'input',
+
+            filtrarProdutos
+
+        );
+
+
+        plataforma.addEventListener(
+
+            'change',
+
+            filtrarProdutos
+
+        );
+
+
+        limparBusca.addEventListener('click', () => {
+
+            busca.value = '';
+
+            filtrarProdutos();
+
+            busca.focus();
+
+        });
+
+
+        categorias.forEach(botao => {
+
+            botao.addEventListener('click', () => {
+
+                selecionarCategoria(
+
+                    botao.dataset.categoria
+
+                );
+
+            });
+
+        });
+
+
+        if (restaurar) {
+
+            restaurar.addEventListener(
+
+                'click',
+
+                restaurarCatalogo
+
+            );
+
+        }
+
+
+        // TRATAR IMAGENS INDISPONIVEIS
+
+        document.querySelectorAll('.imagem img')
+
+            .forEach(imagem => {
+
+                function substituirImagem() {
+
+                    const aviso = document.createElement('span');
+
+                    aviso.className = 'sem-imagem';
+
+                    aviso.textContent = 'Imagem indisponível';
+
+                    imagem.replaceWith(aviso);
+
+                }
+
+                imagem.addEventListener(
+
+                    'error',
+
+                    substituirImagem,
+
+                    { once: true }
+
+                );
+
+                if (imagem.complete && imagem.naturalWidth === 0) {
+
+                    substituirImagem();
+
+                }
+
+            });
+
+
+        // INICIALIZAR
+
+        filtrarProdutos();
+
+    </script>
 
 </body>
 
