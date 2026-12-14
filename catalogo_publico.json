@@ -1,47 +1,72 @@
 [
     {
+        "codigo": "BA009",
         "nome": "Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1",
         "categoria": "Aspiradores",
         "descricao": "Leve e portátil, ele possui 1350W de potência e é um produto 3 em 1, podendo ser utilizado no formato vertical ou como aspirador de mão com bico múltiplo para diferentes tipos pisos. E também com bico canto para limpeza de difícil acesso.",
         "problema_resolvido": "Versátil e prático, o WAP High Speed Plus é o melhor aspirador de pó vertical para o seu dia a dia.",
         "plataforma": "mercado_livre",
         "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_676194-MLA87311299034_072025-F.webp",
-        "affiliate_url": "https://meli.la/2bto113"
+        "affiliate_url": "https://meli.la/2bto113",
+        "preco_min": 136.0,
+        "preco_max": 136.0,
+        "desconto": null,
+        "atualizado_em": "2026-12-14 10:31:26"
     },
     {
+        "codigo": "BA008",
         "nome": "Escorredor de louças de dois andares NEXMIDIOCASA",
         "categoria": "Organização de cozinha",
         "descricao": "Escorredor de louças em aço carbono preto com dois andares para pratos, copos e talheres.",
         "problema_resolvido": "Organiza as louças e otimiza o espaço disponível na pia.",
         "plataforma": "mercado_livre",
         "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_883642-MLA116632765406_092026-F.webp",
-        "affiliate_url": "https://meli.la/2tihieh"
+        "affiliate_url": "https://meli.la/2tihieh",
+        "preco_min": 95.05,
+        "preco_max": 95.05,
+        "desconto": 32.0,
+        "atualizado_em": "2026-12-12 22:34:49"
     },
     {
+        "codigo": "BA007",
         "nome": "Organizador transparente Paramount 903",
         "categoria": "Organização de cozinha",
         "descricao": "Organizador transparente multiuso de 40 x 21 x 13 cm para armários.",
         "problema_resolvido": "Facilita a organização e a visualização dos itens armazenados.",
         "plataforma": "mercado_livre",
         "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_636136-MLA92804226709_092025-F.webp",
-        "affiliate_url": "https://meli.la/2xTeWxM"
+        "affiliate_url": "https://meli.la/2xTeWxM",
+        "preco_min": 67.9,
+        "preco_max": 67.9,
+        "desconto": 15.0,
+        "atualizado_em": "2026-12-12 22:31:57"
     },
     {
+        "codigo": "BA006",
         "nome": "Porta-temperos giratório com 12 potes de vidro",
         "categoria": "Organização de cozinha",
         "descricao": "Conjunto de 12 potes de vidro para temperos com base giratória preta.",
         "problema_resolvido": "Organiza os temperos e facilita o acesso durante o preparo das refeições.",
         "plataforma": "mercado_livre",
         "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_757032-MLA113687311946_072026-F.webp",
-        "affiliate_url": "https://meli.la/24ryFgi"
+        "affiliate_url": "https://meli.la/24ryFgi",
+        "preco_min": 42.87,
+        "preco_max": 42.87,
+        "desconto": 57.0,
+        "atualizado_em": "2026-12-12 22:27:29"
     },
     {
+        "codigo": "BA005",
         "nome": "Organizador de pia com porta-esponjas e drenagem",
         "categoria": "Organização de cozinha",
         "descricao": "Suporte preto para esponjas com bandeja de drenagem.",
         "problema_resolvido": "Organiza as esponjas e facilita o escoamento da água.",
         "plataforma": "mercado_livre",
         "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_715906-MLA118434930732_102026-F.webp",
-        "affiliate_url": "https://meli.la/1Ka2MsL"
+        "affiliate_url": "https://meli.la/1Ka2MsL",
+        "preco_min": 27.9,
+        "preco_max": 27.9,
+        "desconto": 60.0,
+        "atualizado_em": "2026-12-12 22:21:40"
     }
 ]
