@@ -1,5 +1,33 @@
 [
     {
+        "codigo": "BA013",
+        "nome": "Espremedor Elétrico Portátil",
+        "categoria": "Eletrodomésticos",
+        "descricao": "Espremedor elétrico portátil para preparar sucos naturais de frutas cítricas com praticidade. Seu design compacto facilita o transporte e o armazenamento, reduzindo o esforço manual durante o preparo.",
+        "problema_resolvido": "Dificuldade e esforço para espremer frutas manualmente, especialmente na correria do dia a dia ou em ambientes com pouco espaço.",
+        "plataforma": "shopee",
+        "image_url": "https://down-br.img.susercontent.com/file/sg-11134201-8259f-msgkvfvn2sju02.webp",
+        "affiliate_url": "https://s.shopee.com.br/4LLjKwp885",
+        "preco_min": 62.99,
+        "preco_max": 62.99,
+        "desconto": null,
+        "atualizado_em": "2026-12-15 10:16:11"
+    },
+    {
+        "codigo": "BA012",
+        "nome": "Fatiador de Cozinha Multifuncional",
+        "categoria": "Cozinha",
+        "descricao": "Inclui 7 lâminas de aço inoxidável, separador de ovos, descascador, guarda de mão e cesta de drenagem para corte, moagem, trituração, moagem e fatiamento.",
+        "problema_resolvido": "Equipado com uma cesta de drenagem e recipiente, você pode filtrar o excesso de água vegetal no recipiente de corte, economizando espaço, não bagunçado, muito fácil de usar.",
+        "plataforma": "shopee",
+        "image_url": "https://down-br.img.susercontent.com/file/br-11134207-820le-mvye5frg7ojn5e.webp",
+        "affiliate_url": "https://s.shopee.com.br/1CkAboRz5",
+        "preco_min": 36.99,
+        "preco_max": 36.99,
+        "desconto": 63.0,
+        "atualizado_em": "2026-12-15 10:06:15"
+    },
+    {
         "codigo": "BA011",
         "nome": "Cortina Blackout",
         "categoria": "Casa",
