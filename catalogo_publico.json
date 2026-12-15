@@ -1,5 +1,19 @@
 [
     {
+        "codigo": "BA014",
+        "nome": "Kit Cobre Leito Colcha Casal 3 Peças",
+        "categoria": "Cama",
+        "descricao": "Transforme o visual do seu quarto com o Kit Cobre-Leito Dupla Face Bem Casa, perfeito para quem busca praticidade, conforto e decoração elegante. Também conhecido como colcha dupla face ou jogo de cama decorativo, o conjunto inclui cobre-leito matelassado e porta-travesseiros com aba americana, garantindo acabamento sofisticado para sua cama posta.",
+        "problema_resolvido": "Com design dupla face, você tem dois visuais em uma única peça, permitindo mudar a decoração sempre que desejar",
+        "plataforma": "mercado_livre",
+        "image_url": "https://http2.mlstatic.com/D_Q_NP_862394-MLA107448390159_022026-F.webp",
+        "affiliate_url": "https://meli.la/1sxr9zN",
+        "preco_min": 71.99,
+        "preco_max": 71.99,
+        "desconto": 62.0,
+        "atualizado_em": "2026-12-15 23:06:50"
+    },
+    {
         "codigo": "BA013",
         "nome": "Espremedor Elétrico Portátil",
         "categoria": "Eletrodomésticos",
