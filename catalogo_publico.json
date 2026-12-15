@@ -16,7 +16,7 @@
     {
         "codigo": "BA010",
         "nome": "Cafeteira Elétrica Electrolux ECM10",
-        "categoria": "Cafeteiras",
+        "categoria": "Eletrodomésticos",
         "descricao": "A Cafeteira Elétrica Electrolux ECM10 oferece até 15 xícaras, graças à capacidade de 600 ml, além de deixar sua cozinha muito mais bonita, com seus detalhes modernos em aço inox escovado.",
         "problema_resolvido": "Você pode obter até 15 cafezinhos (equivalente a xícaras de café de 40 ml) a cada preparo com a jarra de 600 ml.",
         "plataforma": "mercado_livre",
@@ -30,7 +30,7 @@
     {
         "codigo": "BA009",
         "nome": "Aspirador de Pó Vertical e Portátil WAP High Speed Plus 1350W 3 em 1",
-        "categoria": "Aspiradores",
+        "categoria": "Eletrodomésticos",
         "descricao": "Leve e portátil, ele possui 1350W de potência e é um produto 3 em 1, podendo ser utilizado no formato vertical ou como aspirador de mão com bico múltiplo para diferentes tipos pisos. E também com bico canto para limpeza de difícil acesso.",
         "problema_resolvido": "Versátil e prático, o WAP High Speed Plus é o melhor aspirador de pó vertical para o seu dia a dia.",
         "plataforma": "mercado_livre",
@@ -44,7 +44,7 @@
     {
         "codigo": "BA008",
         "nome": "Escorredor de louças de dois andares NEXMIDIOCASA",
-        "categoria": "Organização de cozinha",
+        "categoria": "Cozinha",
         "descricao": "Escorredor de louças em aço carbono preto com dois andares para pratos, copos e talheres.",
         "problema_resolvido": "Organiza as louças e otimiza o espaço disponível na pia.",
         "plataforma": "mercado_livre",
@@ -58,7 +58,7 @@
     {
         "codigo": "BA007",
         "nome": "Organizador transparente Paramount 903",
-        "categoria": "Organização de cozinha",
+        "categoria": "Cozinha",
         "descricao": "Organizador transparente multiuso de 40 x 21 x 13 cm para armários.",
         "problema_resolvido": "Facilita a organização e a visualização dos itens armazenados.",
         "plataforma": "mercado_livre",
@@ -72,7 +72,7 @@
     {
         "codigo": "BA006",
         "nome": "Porta-temperos giratório com 12 potes de vidro",
-        "categoria": "Organização de cozinha",
+        "categoria": "Cozinha",
         "descricao": "Conjunto de 12 potes de vidro para temperos com base giratória preta.",
         "problema_resolvido": "Organiza os temperos e facilita o acesso durante o preparo das refeições.",
         "plataforma": "mercado_livre",
