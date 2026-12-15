@@ -1,5 +1,19 @@
 [
     {
+        "codigo": "BA011",
+        "nome": "Cortina Blackout",
+        "categoria": "Casa",
+        "descricao": "Nossa Cortina Blackout é um escudo contra a luminosidade intrusiva. Feita com um tecido denso e de qualidade, ela bloqueia completamente a luz externa, proporcionando um sono profundo e restaurador. Além disso, seu design elegante e versátil complementa qualquer decoração, oferecendo privacidade sem sacrificar o estilo.",
+        "problema_resolvido": "Redescubra a Paz e o Conforto: Cortina Blackout, Sua Solução Para Noites Tranquilas.",
+        "plataforma": "mercado_livre",
+        "image_url": "https://http2.mlstatic.com/D_NQ_NP_2X_999185-MLA96119168369_102025-F.webp",
+        "affiliate_url": "https://meli.la/32zRGcC",
+        "preco_min": 78.9,
+        "preco_max": 78.9,
+        "desconto": 45.0,
+        "atualizado_em": "2026-12-15 09:47:03"
+    },
+    {
         "codigo": "BA010",
         "nome": "Cafeteira Elétrica Electrolux ECM10",
         "categoria": "Cafeteiras",
